@@ -30,6 +30,8 @@ vgpu run mpirun -n 2 ./gpu_program
 - The simulated GPU is functional only: timings mean nothing.
 - MPI and HDF5 are built with `-O3 -march=x86-64-v3` (AVX2), not `native`, so the images run on
   any recent x86-64 CPU. `MARCH=native ./build.sh` for a local build.
+- `yq` ([mikefarah's](https://github.com/mikefarah/yq), latest release) is on PATH for editing YAML
+  in CI jobs.
 - `mpirun` as root and oversubscription are allowed (`OMPI_ALLOW_RUN_AS_ROOT`,
   `PRTE_MCA_rmaps_default_mapping_policy`).
 

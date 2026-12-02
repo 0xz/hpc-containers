@@ -29,6 +29,13 @@ apt-get install -y --no-install-recommends \
     build-essential gfortran autoconf automake libtool flex bison perl python3 git wget bzip2 \
     ca-certificates cmake ninja-build file pkg-config libevent-dev libhwloc-dev zlib1g-dev
 
+# yq (mikefarah's, not the distros' python wrapper): CI jobs in these images edit YAML with it
+YQ_ARCH=$(dpkg --print-architecture)
+wget -q --tries=5 --retry-connrefused --waitretry=5 -O /usr/local/bin/yq \
+    "https://github.com/mikefarah/yq/releases/latest/download/yq_linux_${YQ_ARCH}"
+chmod +x /usr/local/bin/yq
+yq --version
+
 if [[ "${FLAVOR}" == cuda ]]; then
     # the headers of every library the simulator stands in for, as its github action installs them
     v=$(echo "${CUDA_VERSION%.*}" | tr . -)
